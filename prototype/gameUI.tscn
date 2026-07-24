@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://tm5m5l4imxsq"]
+[gd_scene load_steps=9 format=3 uid="uid://tm5m5l4imxsq"]
 
 [ext_resource type="Texture2D" uid="uid://bgyb2hqwccfb2" path="res://assets/indev assets/menu1.png" id="1_6d2cr"]
+[ext_resource type="Script" uid="uid://drgeegn35a03x" path="res://prototype/game_ui.gd" id="1_cp0iw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cp0iw"]
 atlas = ExtResource("1_6d2cr")
@@ -33,6 +34,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_cp0iw")
 
 [node name="MenuBackground" type="TextureRect" parent="."]
 layout_mode = 1

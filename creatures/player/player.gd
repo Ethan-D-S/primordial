@@ -15,11 +15,6 @@ signal grew
 signal energy_changed(current_energy: int)
 signal state_changed(new_state: PlayerState)
 
-# GM quantities: probably should port to a dedicated data structure
-var algaeGM : float = 0.0
-var wandererGM : float = 0.0
-
-# 
 var scale_factor: float = 1
 
 # energy is consumed by abilities, gained by eating etc.
@@ -58,12 +53,9 @@ var current_state: PlayerState = PlayerState.IDLE:
 			emit_signal("state_changed", value)
 
 func _ready():
-	
-	# in future: spawn at marker
-	# set position to center
 	global_position = spawn_position
-	#ensure starting size is correct for mass
 	grow()
+	GameManager.grow_requested.connect(_on_grow_requested)
 
 
 func get_input():
@@ -72,8 +64,10 @@ func get_input():
 	
 # handles ability input
 func _input(event):
+
+	
 	## Dash
-	if event.is_action_pressed("dash"):
+	if event.is_action_pressed("dash") and GameManager.abilities["dash"].unlocked:
 		# TODO: functionalize to a try_activate() or similar
 		# check if player has energy
 		if energy >= dash.energy_cost:
@@ -81,7 +75,7 @@ func _input(event):
 			dash.activate()
 	
 	## Regen
-	if event.is_action_pressed("regenerate"):
+	if event.is_action_pressed("regenerate") and GameManager.abilities["regen"].unlocked:
 		
 		if energy < max_energy:
 			regen.activate()
@@ -112,6 +106,11 @@ func _physics_process(delta):
 	
 	move_and_slide()
 
+func _on_grow_requested() -> void:
+	max_mass += 1.0
+	max_energy += 1
+	gain_mass(1.0)
+	grow()
 
 # update scale based on mass
 func grow():
@@ -152,7 +151,7 @@ func eat(mass_eaten, creature_type):
 	
 	gain_mass(mass_eaten )
 	gain_energy(data["energy_on_eat"])
-	#grow()
+	GameManager.add_gm(creature_type, data.get("GM_type", 0))
 
 func start_being_eaten_by(predator):
 	being_eaten_by = predator

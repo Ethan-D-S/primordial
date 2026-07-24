@@ -1,5 +1,9 @@
 extends Node
 
+signal gm_changed(type: String, amount: int)
+signal ability_unlocked(ability_id: String)
+signal grow_requested
+
 # persistent player state variables
 var player_mass: float = 1.0
 var player_energy: int = 2
@@ -22,10 +26,43 @@ var abilities := {
 
 var grow_cost := 5
 var grow_cost_mult := 1.5
+# temp: which GM type is used for grow?
+var grow_cost_type := "algae"
+
+
+
+func add_gm(type: String, quantity: int) -> void:
+	gm[type] += quantity
+	gm_changed.emit(type, gm[type])
+
+func try_spend(type: String, quantity: int) -> bool:
+	# false if not enough of gm type
+	if gm[type] < quantity: return false
+	# true otherwise, reduce quantity
+	gm[type] -= quantity
+	gm_changed.emit(type, gm[type])
+	return true;
+	
+func try_unlock_ability(id: String) -> bool:
+	var ability = abilities.get(id)
+	# check if ability exists or is locked
+	if ability == null or ability.unlocked:
+		return false
+	# unlock
+	ability.unlocked = true
+	ability_unlocked.emit(id)
+	return true
+
+func try_grow() -> bool:
+	if not try_spend(grow_cost_type, grow_cost):
+		return false
+	grow_cost = int(ceil(grow_cost * grow_cost_mult))
+	grow_requested.emit()
+	return true
+
 
 # biome
 var current_biome: String = "tide_pool"
-
 # levels dictionary
 const LEVELS = {
 	"tide_pool": "res://levels/TidePool.tscn",
@@ -37,8 +74,6 @@ func go_to_biome(biome_key: String) -> void:
 	current_biome = biome_key
 	get_tree().change_scene_to_file(LEVELS[biome_key])
 
-
-	
 func player_dies(player: CharacterBody2D) -> void:
 	# load game over screen?
 	go_to_biome(current_biome) 
