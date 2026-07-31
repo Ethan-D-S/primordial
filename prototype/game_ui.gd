@@ -9,6 +9,7 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GameManager.gm_changed.connect(_on_gm_changed)
+	visible = false
 	for type in labels:
 		labels[type].text = str(GameManager.gm[type])
 
@@ -25,4 +26,6 @@ func _process(delta: float) -> void:
 func _unhandled_input(event):
 	if event.is_action_pressed("toggle_menu"):
 		visible = not visible
+		# true when visible, tree will pause
+		get_tree().paused = visible
 		
