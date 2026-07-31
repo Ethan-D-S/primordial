@@ -1,9 +1,9 @@
 extends Control
 
 @onready var labels := {
-	"wanderer": $MenuBackground/MarginContainer/VBoxContainer/GMrow/blueGM/Label,
-	"algae": $MenuBackground/MarginContainer/VBoxContainer/GMrow/greenGM/Label,
-	"spitter": $MenuBackground/MarginContainer/VBoxContainer/GMrow/redGM/Label,
+	"wanderer": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/GMrow/blueGM/Label,
+	"algae": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/GMrow/greenGM/Label,
+	"spitter": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/GMrow/redGM/Label,
 }
 
 # Called when the node enters the scene tree for the first time.
