@@ -1,9 +1,9 @@
 extends Control
 
 @onready var labels := {
-	"blue": $TextureRect/MarginContainer/VBoxContainer/GMRow/blueGM/Label,
-	"green": $TextureRect/MarginContainer/VBoxContainer/GMRow/greenGM/Label,
-	"red": $TextureRect/MarginContainer/VBoxContainer/GMRow/redGM/Label,
+	"wanderer": $MenuBackground/MarginContainer/VBoxContainer/GMrow/blueGM/Label,
+	"algae": $MenuBackground/MarginContainer/VBoxContainer/GMrow/greenGM/Label,
+	"spitter": $MenuBackground/MarginContainer/VBoxContainer/GMrow/redGM/Label,
 }
 
 # Called when the node enters the scene tree for the first time.
@@ -21,6 +21,7 @@ func _on_gm_changed(type: String, quantity: int) -> void:
 func _process(delta: float) -> void:
 	pass
 
+## menu summon
 func _unhandled_input(event):
 	if event.is_action_pressed("toggle_menu"):
 		visible = not visible

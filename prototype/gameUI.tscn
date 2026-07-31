@@ -72,17 +72,17 @@ layout_mode = 2
 text = "Genetic Material"
 horizontal_alignment = 1
 
-[node name="GM row" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer"]
+[node name="GMrow" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 80
 alignment = 1
 
-[node name="blueGM" type="TextureRect" parent="MenuBackground/MarginContainer/VBoxContainer/GM row"]
+[node name="blueGM" type="TextureRect" parent="MenuBackground/MarginContainer/VBoxContainer/GMrow"]
 custom_minimum_size = Vector2(150, 128)
 layout_mode = 2
 texture = SubResource("AtlasTexture_6d2cr")
 
-[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/GM row/blueGM"]
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/GMrow/blueGM"]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -98,12 +98,12 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 56
 text = "50"
 
-[node name="greenGM" type="TextureRect" parent="MenuBackground/MarginContainer/VBoxContainer/GM row"]
+[node name="greenGM" type="TextureRect" parent="MenuBackground/MarginContainer/VBoxContainer/GMrow"]
 custom_minimum_size = Vector2(150, 128)
 layout_mode = 2
 texture = SubResource("AtlasTexture_j821g")
 
-[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/GM row/greenGM"]
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/GMrow/greenGM"]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -119,12 +119,12 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 56
 text = "10"
 
-[node name="redGM" type="TextureRect" parent="MenuBackground/MarginContainer/VBoxContainer/GM row"]
+[node name="redGM" type="TextureRect" parent="MenuBackground/MarginContainer/VBoxContainer/GMrow"]
 custom_minimum_size = Vector2(150, 128)
 layout_mode = 2
 texture = SubResource("AtlasTexture_ddt51")
 
-[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/GM row/redGM"]
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/GMrow/redGM"]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
