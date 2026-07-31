@@ -148,10 +148,10 @@ func eat(mass_eaten, creature_type):
 		
 	# look up entry for creature type
 	var data = creature_data.get_creature_data(creature_type)
-	
 	gain_mass(mass_eaten )
 	gain_energy(data["energy_on_eat"])
-	GameManager.add_gm(creature_type, data.get("GM_type", 0))
+	# TODO: make quantity of GM go according to data table
+	GameManager.add_gm(creature_type, data.get("GM_reward", 1))
 
 func start_being_eaten_by(predator):
 	being_eaten_by = predator

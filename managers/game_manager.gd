@@ -33,6 +33,7 @@ var grow_cost_type := "algae"
 
 func add_gm(type: String, quantity: int) -> void:
 	gm[type] += quantity
+	print("GM type: %s added in quantity %s" % [type, quantity])
 	gm_changed.emit(type, gm[type])
 
 func try_spend(type: String, quantity: int) -> bool:
