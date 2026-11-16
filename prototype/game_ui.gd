@@ -6,6 +6,18 @@ extends Control
 	"spitter": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/GMrow/redGM/Label,
 }
 
+@onready var ability_buttons := {
+	"dash": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/AbilitiesRow/Dash/Button,
+	"regen": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/AbilitiesRow/Regen/Button,
+	"enzyme": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/AbilitiesRow/Enzyme/Button,
+}
+
+@onready var ability_cost_labels := {
+	"dash": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/AbilitiesRow/Dash/Label,
+	"regen": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/AbilitiesRow/Regen/Label,
+	"enzyme": $CenterContainer/MenuBackground/MarginContainer/VBoxContainer/AbilitiesRow/Enzyme/Label,
+}
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GameManager.gm_changed.connect(_on_gm_changed)
