@@ -21,13 +21,38 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GameManager.gm_changed.connect(_on_gm_changed)
+	GameManager.ability_unlocked.connect(_on_ability_unlocked)
 	visible = false
 	for type in labels:
 		labels[type].text = str(GameManager.gm[type])
+	for ability_id in ability_buttons:
+		ability_buttons[ability_id].pressed.connect(_on_ability_button_pressed.bind(ability_id))
+	_refresh_ability_buttons()
 
 func _on_gm_changed(type: String, quantity: int) -> void:
 	if labels.has(type):
 		labels[type].text = str(quantity)
+	_refresh_ability_buttons()
+
+func _on_ability_button_pressed(ability_id: String) -> void:
+	GameManager.try_unlock_ability(ability_id)
+	_refresh_ability_buttons()
+
+func _on_ability_unlocked(_ability_id: String) -> void:
+	_refresh_ability_buttons()
+
+func _refresh_ability_buttons() -> void:
+	for ability_id in ability_buttons:
+		var ability: Dictionary = GameManager.abilities[ability_id]
+		var button: Button = ability_buttons[ability_id]
+		var cost_label: Label = ability_cost_labels[ability_id]
+		var unlocked: bool = ability["unlocked"]
+		var cost_type: String = ability["cost_type"]
+		var cost: int = ability["cost"]
+		var has_enough_gm: bool = GameManager.gm.get(cost_type, 0) >= cost
+
+		button.disabled = unlocked or not has_enough_gm
+		cost_label.text = "Unlocked" if unlocked else "cost: %d" % cost
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

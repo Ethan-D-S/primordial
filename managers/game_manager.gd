@@ -11,11 +11,11 @@ var player_stored_energy: int = 0
 
 var gm := {
 	# green
-	"algae": 0,
+	"algae": 20,
 	# blue
-	"wanderer": 0,
+	"wanderer": 20,
 	# red
-	"spitter": 0,
+	"spitter": 20,
 }
 
 var abilities := {
@@ -49,8 +49,17 @@ func try_unlock_ability(id: String) -> bool:
 	# check if ability exists or is locked
 	if ability == null or ability.unlocked:
 		return false
-	# unlock
-	ability.unlocked = true
+
+	var cost_type: String = ability.get("cost_type", "")
+	var cost: int = ability.get("cost", -1)
+	if cost < 0 or not gm.has(cost_type):
+		return false
+
+	# Spend first so an unsuccessful purchase never unlocks the ability.
+	if not try_spend(cost_type, cost):
+		return false
+
+	abilities[id]["unlocked"] = true
 	ability_unlocked.emit(id)
 	return true
 
